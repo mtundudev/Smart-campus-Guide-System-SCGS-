@@ -23,7 +23,7 @@ def _location_name(location: Location) -> str:
     if not room:
         return f"Location {location.id}"
     parts = [room.room_name]
-    if room.floor and room.floor.building:
+    if room.floor and room.floor.building and room.floor.building.building_name:
         parts.append(room.floor.building.building_name)
     return " - ".join(parts)
 

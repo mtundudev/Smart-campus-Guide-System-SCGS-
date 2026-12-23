@@ -3,11 +3,12 @@ import logging
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.core.config import STATIC_DIR, settings
+from app.core.config import FRONTEND_DIR, STATIC_DIR, settings
 from app.routers import (
+    ai,
     auth,
     building,
     floor,
@@ -36,6 +37,7 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 app.include_router(health.router)
+app.include_router(ai.router)
 app.include_router(auth.router)
 app.include_router(user.router)
 app.include_router(building.router)
@@ -72,3 +74,19 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 async def unhandled_exception_handler(request: Request, exc: Exception):
     logger.exception("Unhandled error on %s %s", request.method, request.url.path)
     return JSONResponse(status_code=500, content={"detail": "internal server error"})
+
+
+# Serve frontend MVP (if present) at /app.
+if FRONTEND_DIR.exists():
+    app.mount("/app", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+
+    @app.get("/", include_in_schema=False)
+    def frontend_root():
+        index = FRONTEND_DIR / "index.html"
+        if index.exists():
+            return FileResponse(index)
+        return {"message": "SCGS API running. See /docs"}
+else:
+    @app.get("/", include_in_schema=False)
+    def api_root():
+        return {"message": "SCGS API running. See /docs"}
