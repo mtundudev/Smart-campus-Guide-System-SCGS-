@@ -1,19 +1,24 @@
-from app.core.database import Base
-from sqlalchemy import Column,Integer,String,ForeignKey,DateTime
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import relationship
-from datetime import datetime
-import enum
+
+from app.core.database import Base
+from app.models._timestamps import utcnow
+
 
 class Floor(Base):
-    
-    __tablename__="floors"
-    id=Column(Integer,primary_key=True,index=True)
-    building_id=Column(Integer,ForeignKey("buidings.id",ondelete="CASCADE"),nullable=False)
-    floor_number=Column(Integer,nullable=True,unique=True)
-    floor_name=Column(String,nullable=False,unique=True)
-    
-    created_at=Column(DateTime,default=datetime.now)
-    updated_at=Column(DateTime,default=datetime.now,onupdate=datetime.now)
-    
-    building=relationship("Building",back_populates="floor")
-    room=relationship("Room",back_populates="floor",cascade="all,delete-orphan")
+    __tablename__ = "floors"
+    __table_args__ = (
+        UniqueConstraint("building_id", "floor_number", name="uq_floors_building_number"),
+        UniqueConstraint("building_id", "floor_name", name="uq_floors_building_name"),
+    )
+
+    id = Column(Integer, primary_key=True, index=True)
+    building_id = Column(Integer, ForeignKey("buildings.id", ondelete="CASCADE"), nullable=False)
+    floor_number = Column(Integer, nullable=True)
+    floor_name = Column(String, nullable=False)
+
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+    building = relationship("Building", back_populates="floor")
+    room = relationship("Room", back_populates="floor", cascade="all, delete-orphan")
