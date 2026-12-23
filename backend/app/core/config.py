@@ -5,6 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent  # backend/
+PROJECT_DIR = BASE_DIR.parent
+FRONTEND_DIR = PROJECT_DIR / "frontend"
 STATIC_DIR = BASE_DIR / "static"
 
 
@@ -16,7 +18,7 @@ class Settings(BaseSettings):
 
     APP_ENV: str = "development"
     DEBUG: bool = False
-    CORS_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
+    CORS_ORIGINS: str = "http://localhost:3000,http://localhost:5173,http://127.0.0.1:8000,http://localhost:8000"
     CORS_ALLOW_CREDENTIALS: bool = True
 
     ADMIN_EMAIL: str = "admin@must.ac.tz"
@@ -25,6 +27,13 @@ class Settings(BaseSettings):
 
     LOGIN_RATE_LIMIT_ATTEMPTS: int = 10
     LOGIN_RATE_LIMIT_WINDOW_SECONDS: int = 60
+
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-helium"
+    GEMINI_TRANSCRIBE_MODEL: str = "gemini-transcribe-1"
+    AI_RATE_LIMIT_ATTEMPTS: int = 20
+    AI_RATE_LIMIT_WINDOW_SECONDS: int = 60
+    AI_TIMEOUT_MS: int = 30_000
 
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", extra="ignore")
 

@@ -36,3 +36,8 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+# Next.js frontend
+frontend-next/node_modules/
+frontend-next/.next/
+frontend-next/.env.local
+frontend-next/out/
