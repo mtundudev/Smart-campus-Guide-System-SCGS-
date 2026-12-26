@@ -11,15 +11,16 @@ export function LoginPage() {
 
   return (
     <AuthShell
+      align="center"
       title={t("auth.welcomeBack")}
       description={t("auth.signInSubtitle")}
       footer={
-        <p className="mt-5 text-center text-sm text-slate-600">
+        <div className="mt-6 border-t border-slate-200/80 pt-5 text-center text-sm text-slate-600">
           {t("auth.noAccountYet")}{" "}
           <Link to="/register" className="font-semibold text-primary hover:underline">
             {t("auth.register")}
           </Link>
-        </p>
+        </div>
       }
     >
       {justReset && (
