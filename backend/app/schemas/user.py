@@ -24,6 +24,8 @@ class UserResponse(BaseModel):
     email: EmailStr
     role: RoleEnum
     is_active: bool
+    is_super_admin: bool = False
+    email_verified_at: Optional[datetime] = None
     created_at: datetime
     updated_at: datetime
     profile_picture: Optional[str] = None

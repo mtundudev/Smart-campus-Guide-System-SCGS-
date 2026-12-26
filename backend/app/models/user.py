@@ -27,6 +27,12 @@ class User(Base):
         nullable=False,
     )
     is_active = Column(Boolean, default=True, nullable=False)
+    # Phase 3: platform super administrator. Legacy role==ADMIN is honored as
+    # a compatibility shim until the legacy role column is retired.
+    is_super_admin = Column(Boolean, default=False, nullable=False)
+    # Phase 2: null = email not yet verified. Login stays allowed during the
+    # migration; Phase 3 membership approval will require verification.
+    email_verified_at = Column(DateTime, nullable=True)
     profile_picture = Column(String)
 
     created_at = Column(DateTime, default=utcnow, nullable=False)

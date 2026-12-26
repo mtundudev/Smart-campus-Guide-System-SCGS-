@@ -10,7 +10,7 @@ from app.core.database import get_db
 from app.models.building import Building
 from app.models.floor import Floor
 from app.models.location import Location
-from app.models.room import Room
+from app.models.room import AccessClassification, Room
 from app.models.route import Route
 from app.schemas.map import MapResponse, NearestLocationResponse
 from app.schemas.route import NavigationResponse, RouteStep
@@ -29,12 +29,16 @@ def _location_name(location: Location) -> str:
 
 
 def _location_query(db: Session):
+    # Legacy public map/AI surface: PUBLIC rooms only (Phase 4, Spec §8 —
+    # restricted locations must not leak through public endpoints).
+    # Authorized search/routing lands in Phases 7-8.
     return (
         db.query(Location)
         .options(selectinload(Location.room).selectinload(Room.floor).selectinload(Floor.building))
         .join(Room, Location.room_id == Room.id)
         .outerjoin(Floor, Room.floor_id == Floor.id)
         .outerjoin(Building, Floor.building_id == Building.id)
+        .filter(Room.access_classification == AccessClassification.public)
     )
 
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Illustrated university campus">
+  <defs>
+    <pattern id="windows" width="44" height="56" patternUnits="userSpaceOnUse">
+      <rect x="10" y="12" width="22" height="30" rx="3" fill="#7FB0F0" opacity="0.85"/>
+    </pattern>
+    <pattern id="windowsLight" width="44" height="56" patternUnits="userSpaceOnUse">
+      <rect x="10" y="12" width="22" height="30" rx="3" fill="#1457D9" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#BFE3F2"/>
+  <rect y="560" width="1600" height="340" fill="#7DBE8E"/>
+  <circle cx="1320" cy="150" r="78" fill="#FFD166"/>
+  <g fill="#FFFFFF" opacity="0.9">
+    <ellipse cx="300" cy="130" rx="130" ry="34"/>
+    <ellipse cx="380" cy="112" rx="90" ry="28"/>
+    <ellipse cx="1050" cy="95" rx="120" ry="30"/>
+    <ellipse cx="1120" cy="80" rx="80" ry="24"/>
+  </g>
+  <!-- back skyline -->
+  <g fill="#5B84B8" opacity="0.75">
+    <rect x="60" y="330" width="190" height="250"/>
+    <rect x="300" y="270" width="160" height="310"/>
+    <rect x="1180" y="300" width="200" height="280"/>
+    <rect x="1420" y="350" width="150" height="230"/>
+  </g>
+  <!-- main academic building -->
+  <g>
+    <rect x="520" y="300" width="560" height="285" fill="#0B1F3A"/>
+    <rect x="520" y="300" width="560" height="285" fill="url(#windows)"/>
+    <rect x="500" y="272" width="600" height="34" rx="8" fill="#1457D9"/>
+    <polygon points="800,190 1080,272 520,272" fill="#12315C"/>
+    <rect x="760" y="460" width="80" height="125" fill="#06B6D4"/>
+    <rect x="470" y="585" width="660" height="26" fill="#0B1F3A"/>
+  </g>
+  <!-- side buildings -->
+  <g>
+    <rect x="180" y="400" width="260" height="185" fill="#E9F1FA"/>
+    <rect x="180" y="400" width="260" height="185" fill="url(#windowsLight)"/>
+    <rect x="170" y="382" width="280" height="22" rx="6" fill="#1457D9"/>
+    <rect x="1160" y="410" width="280" height="175" fill="#E9F1FA"/>
+    <rect x="1160" y="410" width="280" height="175" fill="url(#windowsLight)"/>
+    <rect x="1150" y="392" width="300" height="22" rx="6" fill="#06B6D4"/>
+  </g>
+  <!-- trees -->
+  <g>
+    <circle cx="240" cy="610" r="58" fill="#2E7D4F"/>
+    <circle cx="300" cy="640" r="44" fill="#3E9B63"/>
+    <rect x="232" y="640" width="16" height="52" fill="#6B4A2B"/>
+    <circle cx="1340" cy="615" r="62" fill="#2E7D4F"/>
+    <circle cx="1280" cy="645" r="42" fill="#3E9B63"/>
+    <rect x="1332" y="645" width="16" height="50" fill="#6B4A2B"/>
+    <circle cx="800" cy="665" r="40" fill="#3E9B63"/>
+    <rect x="793" y="690" width="14" height="44" fill="#6B4A2B"/>
+  </g>
+  <!-- walkway -->
+  <polygon points="740,900 860,900 825,611 775,611" fill="#D9E4F0"/>
+  <polygon points="790,900 810,900 805,611 795,611" fill="#B9CADD"/>
+</svg>

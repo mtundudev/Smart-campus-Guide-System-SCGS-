@@ -20,12 +20,16 @@ uvicorn app.main:app --reload
 - `GET /Map/search?q=...` - search
 - `GET /Map/route?start_id=1&end_id=2` - navigation
 
-## Docker (local Postgres)
+## Docker (full stack: PostGIS + backend + frontend)
 From repo root:
 ```bash
-docker compose up --build
+docker compose up -d --build
+docker compose run --rm backend alembic upgrade head
+docker compose run --rm backend python -m app.scripts.seed_admin
+docker compose run --rm backend python -m app.scripts.seed_tenant
 ```
-Then run migrations/seed inside backend container as needed.
+Frontend at http://localhost:3000, API at http://localhost:8000/docs.
+See `docs/smart-campus-compass/DEPLOYMENT.md` for the full runbook.
 
 ## Notes
 - Do not commit `backend/.env`.
