@@ -1,5 +1,16 @@
 # Smart-campus-Guide-System-SCGS-
 
+> **Refinement in progress — Smart Campus Compass:** this codebase is being evolved
+> into the multi-university Smart Campus Compass platform. Target architecture,
+> database design, API plan, roadmap and standards live in
+> [`docs/smart-campus-compass/`](docs/smart-campus-compass/README.md).
+> Current phase: **Phase 10 (Testing & Deployment) complete — all Compass phases
+> done.** Production config guards, full-stack Docker Compose (PostGIS + backend
+> + frontend), and the deployment runbook are in
+> [`docs/smart-campus-compass/DEPLOYMENT.md`](docs/smart-campus-compass/DEPLOYMENT.md).
+> The proposal below is kept as historical background; where it conflicts with the
+> Compass docs, the Compass docs win.
+
 # 🗺️ MUST Smart Campus Navigation & Student Assistance Platform (M-SNAP)
 
 **Helping Every Student Find Their Way**

@@ -1,0 +1,147 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Smart Campus Compass — Blue Professional Design System (approved palette).
+ * Brand: Primary #1457D9 · Secondary #0B1F3A · Accent #06B6D4.
+ * Light: bg #F4F7FC · surface #FFFFFF · text #0F172A / #64748B · border #DCE5F1.
+ * Dark:  bg #071426 · surface #0F223B · elevated #142B49 · text #E8F0FF / #A7B7CC ·
+ *        border #263B56 · primary #4C8DFF · accent #22D3EE.
+ * Navigation: current #2563EB · route #06B6D4 · destination #DC2626 ·
+ *             success #16A34A · warning #D97706 · restricted #991B1B.
+ * Components should prefer semantic utilities (bg-background, bg-surface,
+ * text-foreground, text-muted, border-border, bg-primary, bg-accent,
+ * text-nav-*) or the slate/white scales remapped below.
+ */
+:root {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border: #dce5f1;
+  --primary: #1457d9;
+  --primary-hover: #0f4cc0;
+  --accent: #06b6d4;
+  --nav-current: #2563eb;
+  --nav-route: #06b6d4;
+  --nav-destination: #dc2626;
+  --nav-success: #16a34a;
+  --nav-warning: #d97706;
+  --nav-restricted: #991b1b;
+}
+
+.dark {
+  --bg: #071426;
+  --surface: #0f223b;
+  --surface-elevated: #142b49;
+  --text-primary: #e8f0ff;
+  --text-secondary: #a7b7cc;
+  --border: #263b56;
+  --primary: #4c8dff;
+  --primary-hover: #6fa3ff;
+  --accent: #22d3ee;
+  --nav-route: #22d3ee;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-nav-current: var(--nav-current);
+  --color-nav-route: var(--nav-route);
+  --color-nav-destination: var(--nav-destination);
+  --color-nav-success: var(--nav-success);
+  --color-nav-warning: var(--nav-warning);
+  --color-nav-restricted: var(--nav-restricted);
+}
+
+@theme {
+  /* Brand secondary (sidebar / navy surfaces) — constant across themes. */
+  --color-secondary: #0b1f3a;
+  --color-navy-950: #071426;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12294b;
+  --color-navy-700: #1b3a66;
+  --color-navy-100: #dce5f1;
+  --color-navy-50: #eef3fa;
+  /* Accent shades (same cyan family as the brand accent). */
+  --color-accent-600: #0891b2;
+  --color-accent-700: #0e7490;
+  /* Fixed colors that must not remap per theme. */
+  --color-on-navy: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #0b1f3a;
+  --font-sans: "Inter Variable", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-system, system-ui, sans-serif;
+
+  /* Light slate scale anchored to the spec palette. */
+  --color-slate-50: #eef3fa;
+  --color-slate-100: #f4f7fc;
+  --color-slate-200: #dce5f1;
+  --color-slate-300: #b9cadd;
+  --color-slate-400: #8ca1bc;
+  --color-slate-500: #64748b;
+  --color-slate-600: #526581;
+  --color-slate-700: #3b4c68;
+  --color-slate-800: #1e2a44;
+  --color-slate-900: #0f172a;
+}
+
+.dark {
+  /* Dark remap of the slate/white scales onto the spec dark palette. */
+  --color-white: var(--surface);
+  --color-slate-50: var(--surface-elevated);
+  --color-slate-100: var(--bg);
+  --color-slate-200: var(--border);
+  --color-slate-300: #3d5a80;
+  --color-slate-400: #7e97b8;
+  --color-slate-500: var(--text-secondary);
+  --color-slate-600: #bccde3;
+  --color-slate-700: #d3e0f2;
+  --color-slate-800: var(--text-primary);
+  --color-slate-900: #f2f6ff;
+  --color-navy-100: #142b49;
+  --color-on-primary: #071426;
+  --color-on-accent: #071426;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  @apply antialiased;
+}
+
+/* Leaflet chrome follows the theme. */
+.dark .leaflet-bar a {
+  background-color: #0f223b;
+  color: #e8f0ff;
+  border-bottom-color: #263b56;
+}
+.dark .leaflet-bar a:hover {
+  background-color: #142b49;
+}
+.dark .leaflet-control-attribution {
+  background: rgba(7, 20, 38, 0.88);
+  color: #a7b7cc;
+}
+.dark .leaflet-control-attribution a {
+  color: #22d3ee;
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #0f223b;
+  color: #e8f0ff;
+}
+.dark .leaflet-popup-close-button {
+  color: #a7b7cc !important;
+}

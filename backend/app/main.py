@@ -2,21 +2,33 @@ import logging
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.core.config import FRONTEND_DIR, STATIC_DIR, settings
 from app.routers import (
+    admin,
     ai,
     auth,
+    auth_v1,
     building,
+    campus_info,
+    campuses,
+    dashboards,
     floor,
+    floor_plans,
     health,
+    indoor,
     location,
     map,
+    memberships,
+    outdoor,
     room,
     route,
+    search,
+    universities,
     user,
 )
 
@@ -39,6 +51,23 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(health.router)
 app.include_router(ai.router)
 app.include_router(auth.router)
+app.include_router(auth_v1.router)
+app.include_router(universities.router)
+app.include_router(campuses.router)
+app.include_router(campus_info.router)
+app.include_router(floor_plans.router)
+app.include_router(floor_plans.edges_router)
+app.include_router(indoor.qr_router)
+app.include_router(indoor.checkpoint_router)
+app.include_router(indoor.navigation_router)
+app.include_router(outdoor.router)
+app.include_router(search.router)
+app.include_router(dashboards.me_router)
+app.include_router(dashboards.admin_router)
+app.include_router(dashboards.campus_admin_router)
+app.include_router(memberships.router)
+app.include_router(memberships.me_router)
+app.include_router(admin.router)
 app.include_router(user.router)
 app.include_router(building.router)
 app.include_router(floor.router)
@@ -67,7 +96,7 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    return JSONResponse(status_code=422, content={"detail": exc.errors()})
+    return JSONResponse(status_code=422, content={"detail": jsonable_encoder(exc.errors())})
 
 
 @app.exception_handler(Exception)

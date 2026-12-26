@@ -1,16 +1,19 @@
 services:
   db:
-    image: postgres:16
+    # PostGIS-enabled PostgreSQL 16 (same major as before, so the existing
+    # pgdata volume stays compatible). Credentials come from the environment;
+    # defaults are for local development only.
+    image: postgis/postgis:16-3.4
     environment:
-      POSTGRES_DB: scgs
-      POSTGRES_USER: scgs
-      POSTGRES_PASSWORD: scgs
+      POSTGRES_DB: ${POSTGRES_DB:-scgs}
+      POSTGRES_USER: ${POSTGRES_USER:-scgs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scgs}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U scgs -d scgs"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scgs} -d ${POSTGRES_DB:-scgs}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,7 +24,7 @@ services:
     env_file:
       - ./backend/.env
     environment:
-      DATABASE_URL: postgresql://scgs:scgs@db:5432/scgs
+      DATABASE_URL: postgresql://${POSTGRES_USER:-scgs}:${POSTGRES_PASSWORD:-scgs}@db:5432/${POSTGRES_DB:-scgs}
     ports:
       - "8000:8000"
     depends_on:
@@ -29,6 +32,20 @@ services:
         condition: service_healthy
     volumes:
       - ./backend:/app
+
+  # Vite frontend (static build served by nginx). The legacy Next.js
+  # `frontend` service was retired in frontend Phase 9 — see
+  # frontend-next/LEGACY_NOTICE.md.
+  frontend-vite:
+    build:
+      context: ./frontend
+      args:
+        # Baked into the JS bundle: must be reachable from the user's browser.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
 
 volumes:
   pgdata:

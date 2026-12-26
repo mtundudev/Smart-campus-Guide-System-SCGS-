@@ -11,6 +11,7 @@ from app.models.user import User, RoleEnum
 
 
 oauth2_schema = OAuth2PasswordBearer(tokenUrl="Auth/login")
+oauth2_optional_schema = OAuth2PasswordBearer(tokenUrl="Auth/login", auto_error=False)
 
 _UNAUTHORIZED = HTTPException(
     status_code=status.HTTP_401_UNAUTHORIZED,
@@ -33,7 +34,7 @@ def decode_token(token: str) -> dict:
         raise _UNAUTHORIZED
 
 
-def get_current_user(token: str = Depends(oauth2_schema), db: Session = Depends(get_db)) -> User:
+def _user_from_token(token: str, db: Session) -> User:
     payload = decode_token(token)
     raw_sub = payload.get("sub")
     if raw_sub is None:
@@ -49,6 +50,19 @@ def get_current_user(token: str = Depends(oauth2_schema), db: Session = Depends(
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="account is not active")
     return user
+
+
+def get_current_user(token: str = Depends(oauth2_schema), db: Session = Depends(get_db)) -> User:
+    return _user_from_token(token, db)
+
+
+def get_current_user_optional(
+    token: str | None = Depends(oauth2_optional_schema), db: Session = Depends(get_db)
+) -> User | None:
+    """Anonymous (no token) -> None; a supplied invalid token still fails 401."""
+    if not token:
+        return None
+    return _user_from_token(token, db)
 
 
 def require_admin(current_user: User = Depends(get_current_user)) -> User:

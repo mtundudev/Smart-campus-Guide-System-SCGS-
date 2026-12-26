@@ -2,7 +2,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session, selectinload
 
 from app.models.floor import Floor
-from app.models.room import Room
+from app.models.room import AccessClassification, Room
 from app.schemas.room import RoomCreate, RoomUpdate
 
 
@@ -31,11 +31,20 @@ def create_room(data: RoomCreate, db: Session) -> Room:
 
 
 def show_all_room(db: Session, *, limit: int = 50, offset: int = 0) -> list[Room]:
-    return _room_query(db).order_by(Room.id).offset(offset).limit(limit).all()
+    # Legacy public reads: PUBLIC rooms only (Phase 4, Spec §8). Authorized
+    # read surfaces are the /api/v1 campus-info endpoints.
+    return (
+        _room_query(db)
+        .filter(Room.access_classification == AccessClassification.public)
+        .order_by(Room.id)
+        .offset(offset)
+        .limit(limit)
+        .all()
+    )
 
 
 def show_room(id: int, db: Session) -> Room:
-    room = _room_query(db).filter(Room.id == id).first()
+    room = _room_query(db).filter(Room.id == id, Room.access_classification == AccessClassification.public).first()
     if not room:
         raise _not_found(id)
     return room
@@ -56,7 +65,9 @@ def Update_room_info(id: int, data: RoomUpdate, db: Session) -> Room:
             setattr(room, field, value)
 
     db.commit()
-    return show_room(id, db)
+    # Admin update path: return the room regardless of classification
+    # (show_room is the PUBLIC-filtered public read).
+    return _room_query(db).filter(Room.id == id).first()
 
 
 def delete_room_info(id: int, db: Session) -> dict:
